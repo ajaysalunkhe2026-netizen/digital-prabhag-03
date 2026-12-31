@@ -9,3 +9,6 @@ lang.addEventListener("change",e=>setLanguage(e.target.value));
 const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
 toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));});
 nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
+
+// Keep the mobile navigation keyboard-accessible and in sync with its toggle.
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&nav.classList.contains("open")){nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.focus();}});
